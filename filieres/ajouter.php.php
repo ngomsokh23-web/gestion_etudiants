@@ -1,0 +1,60 @@
+<?php
+require '../connexion.php';
+
+$erreur = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom_filiere = trim($_POST['nom_filiere'] ?? '');
+
+    if ($nom_filiere === '') {
+        $erreur = "Veuillez saisir le nom de la fili&egrave;re.";
+    } else {
+        try {
+            $stmt = $pdo->prepare("INSERT INTO filieres (nom_filiere) VALUES (:nom_filiere)");
+            $stmt->execute([':nom_filiere' => $nom_filiere]);
+            header('Location: afficher.php');
+            exit;
+        } catch (PDOException $e) {
+            $erreur = "Erreur lors de l'ajout de la fili&egrave;re.";
+        }
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une Fili&egrave;re</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Gestion des &Eacute;tudiants</h1>
+        <nav>
+            <a href="../index.php">Accueil</a>
+            <a href="../etudiants/afficher.php">&Eacute;tudiants</a>
+            <a href="afficher.php">Fili&egrave;res</a>
+            <a href="../niveaux/afficher.php">Niveaux</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Ajouter une fili&egrave;re</h2>
+
+        <?php if ($erreur): ?>
+            <p style="color: red;"><?= $erreur ?></p>
+        <?php endif; ?>
+
+        <form method="post" action="">
+            <p>
+                <label>Nom de la fili&egrave;re :</label><br>
+                <input type="text" name="nom_filiere" required>
+            </p>
+            <p>
+                <button type="submit" class="btn">Enregistrer</button>
+                <a href="afficher.php">Annuler</a>
+            </p>
+        </form>
+    </main>
+</body>
+</html>

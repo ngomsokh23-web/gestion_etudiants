@@ -1,4 +1,4 @@
-# gestion_# Gestion des Étudiants — Application Web (PHP / MySQL)
+# Gestion des Étudiants — Application Web (PHP / MySQL)
 
 Application web de gestion académique développée en **PHP**, **HTML/CSS** et **MySQL**, permettant d'effectuer les opérations **CRUD** (Créer, Lire, Modifier, Supprimer) sur les étudiants, les filières et les niveaux d'étude.
 
